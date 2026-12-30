@@ -8,6 +8,11 @@ test('Test case 1: Positive LogIn test', async ({ page }) => {
 
   await page.locator('#username').click();
   await page.locator('#username').fill('student');
+
+  // screenshots 
+  await page.screenshot({ path: 'full_page_screenshot.png' , fullPage : true});
+
+  await page.locator('#username').screenshot({ path: 'element_screenshot.png' });
   
   await page.getByRole('textbox', { name: 'Password' }).click();
   await page.getByRole('textbox', { name: 'Password' }).fill('Password123');
